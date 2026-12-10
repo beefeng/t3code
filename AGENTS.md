@@ -89,6 +89,7 @@ See [00_development.md](docs/operations/00_development.md) for setup, ports, see
 ## Pull requests
 
 - Never make a PR unless the developer explicitly asks you to do so.
+- Default to PRs against the current fork (`origin`). Never open a PR against `upstream` unless the developer explicitly asks for it.
 - `origin` is not always GitHub. Check `git remote get-url origin` before your first forge command and use that forge's CLI and skill. See [Forge mirror](docs/operations/00_development.md#forge-mirror-optional).
 - Conventional commit titles, plain language: `fix(web): new threads no longer spike CPU`.
 - Body: the problem in a sentence or two, then how you fixed it. In Verification, list your proof (including ephemeral repro output or captures); `Tests kept: none` is normal when a fix does not clear the keep bar. End with the model and harness that did the work.
@@ -106,6 +107,13 @@ Most code changes do not need an internal documentation change. Agents can read 
 - When a documented decision or constraint changes, rewrite or remove the affected text. Do not append another account of the new behavior. A new internal page needs a distinct, durable reason to exist.
 - `docs/user/` helps users accomplish tasks in the shipped product's voice, without implementation details or contributor tooling. Focus on what a feature does, how to start, and anything unintuitive—not descriptions of buttons, layouts, or UI tweaks.
 - `docs/operations/` holds maintainer setup, release, and debugging runbooks. Keep end-user server instructions in `docs/user/`.
+
+## README 更新规则
+
+- 新增或调整用户可见功能（`feat` 类型变更）时，必须自动更新 `README.md` 顶部的「Fork 修改」章节，保持该章节与当前实现一致。
+- 只维护「Fork 修改」章节，不修改 README 原有内容。
+- 条目使用用户可直接感知的能力描述，不写内部实现；相关文档和测试一并补充。
+- `fix`、重构、构建和文档类变更不强制新增条目，仅在行为对用户可见时更新。
 
 ## Plans and work artifacts
 

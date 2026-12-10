@@ -23328,5 +23328,9 @@
   "ca834f7ebabb9f37": [["label"], " : ", ["used"], " % utilisé sur ", ["accounts"], " comptes"],
   "39b83a62239554fc": "Réinitialiser le sens des barres de limite d’utilisation à la valeur par défaut",
   "1d28859f957f9a4b": "Utilisé",
-  "4817dcff4ca87b3a": [["elapsed"], " % utilisé à ce stade"]
+  "4817dcff4ca87b3a": [["elapsed"], " % utilisé à ce stade"],
+  "3da908dc12501bda": "Améliorations personnelles",
+  "381d1b25f4e4e3e1": "Raccourci du filtre de projets",
+  "3858effd0b423bc5": "Raccourci non valide",
+  "19764e87f1819b4b": "Ce raccourci sera conservé uniquement jusqu’au rechargement de la page."
 }

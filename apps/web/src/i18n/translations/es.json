@@ -23221,5 +23221,9 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], " % usado entre ", ["accounts"], " cuentas"],
   "39b83a62239554fc": "Restablecer la dirección de las barras de límites de uso al valor predeterminado",
   "1d28859f957f9a4b": "Usado",
-  "4817dcff4ca87b3a": ["Debería haberse usado un ", ["elapsed"], "% a estas alturas"]
+  "4817dcff4ca87b3a": ["Debería haberse usado un ", ["elapsed"], "% a estas alturas"],
+  "3da908dc12501bda": "Mejoras personales",
+  "381d1b25f4e4e3e1": "Atajo del filtro de proyectos",
+  "3858effd0b423bc5": "Atajo no válido",
+  "19764e87f1819b4b": "Este atajo solo se conservará hasta que se recargue la página."
 }

@@ -23062,5 +23062,9 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], " % använt över ", ["accounts"], " konton"],
   "39b83a62239554fc": "Återställ riktning för användningsgränsstaplar till standard",
   "1d28859f957f9a4b": "Använt",
-  "4817dcff4ca87b3a": [["elapsed"], " % använt vid det här laget"]
+  "4817dcff4ca87b3a": [["elapsed"], " % använt vid det här laget"],
+  "3da908dc12501bda": "Personliga tillägg",
+  "381d1b25f4e4e3e1": "Kortkommando för projektfilter",
+  "3858effd0b423bc5": "Ogiltigt kortkommando",
+  "19764e87f1819b4b": "Detta kortkommando sparas bara tills sidan laddas om."
 }

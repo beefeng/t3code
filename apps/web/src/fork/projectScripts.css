@@ -1,0 +1,67 @@
+/* The host renders action-edit buttons inside its portaled script menus. */
+[data-slot="menu-popup"][data-fork-project-actions] > div {
+  max-height: min(var(--available-height, 100dvh), 20.5rem);
+}
+@media (min-width: 640px) {
+  [data-slot="menu-popup"][data-fork-project-actions] > div {
+    max-height: min(var(--available-height, 100dvh), 18rem);
+  }
+}
+[data-slot="menu-popup"][data-fork-project-actions="menu"] > div {
+  max-height: min(var(--available-height, 100dvh), 25.5rem);
+}
+.t3-fork-launcher {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 150;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+}
+.t3-fork-settings {
+  margin: auto;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.t3-fork-settings::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+.t3-fork-settings h2 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.t3-fork-settings label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.t3-fork-settings input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+}
+.t3-fork-settings p {
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+.t3-fork-settings form > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.t3-fork-settings button {
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  cursor: pointer;
+}

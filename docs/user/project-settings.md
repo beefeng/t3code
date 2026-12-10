@@ -12,6 +12,19 @@ Use the **"Applying settings for …"** selector at the top of Settings (web/des
 - Click the **layers icon** beside a server setting to inspect its inheritance chain, jump to overriding projects, or **Reset all** back to the environment default.
 - **Per-project providers**: With a project selected in **Settings → Providers**, toggling a provider enables or disables it for that project only (in either direction). Running turns finish; no new turns start on a disabled provider.
 
+## Project actions
+
+Actions run as shell commands in the thread's terminal and receive `T3CODE_THREAD_ID` and
+`T3CODE_HOME`. An action can therefore queue a prompt for its own thread with the `t3` CLI:
+
+```sh
+t3 thread send "$T3CODE_THREAD_ID" "Review the test output"
+```
+
+A busy thread gets the prompt as its next turn; `--wait` prints the reply for a script that needs it.
+`T3CODE_THREAD_ID` is fixed when the terminal starts, so reopen a terminal that was created under
+another thread before using it.
+
 ## Pin and archive projects
 
 - **Pin**: Pinned projects sort first in project pickers, the command palette, the sidebar filter, and mobile (`mod+shift+p` on a highlighted row, or **Settings → Projects**).

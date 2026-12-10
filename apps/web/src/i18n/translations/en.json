@@ -22921,5 +22921,9 @@
   "ca834f7ebabb9f37": [["label"], ": ", ["used"], "% used across ", ["accounts"], " accounts"],
   "39b83a62239554fc": "Reset usage limit bar direction to default",
   "1d28859f957f9a4b": "Used",
-  "4817dcff4ca87b3a": [["elapsed"], "% used by now"]
+  "4817dcff4ca87b3a": [["elapsed"], "% used by now"],
+  "3da908dc12501bda": "Personal enhancements",
+  "381d1b25f4e4e3e1": "Project filter shortcut",
+  "3858effd0b423bc5": "Invalid shortcut",
+  "19764e87f1819b4b": "This shortcut will only be kept until the page reloads."
 }

@@ -24856,5 +24856,9 @@
   "ca834f7ebabb9f37": [["label"], ": wykorzystano ", ["used"], "% na ", ["accounts"], " kontach"],
   "39b83a62239554fc": "Zresetuj kierunek pasków limitów użycia do domyślnego",
   "1d28859f957f9a4b": "Wykorzystano",
-  "4817dcff4ca87b3a": ["Do tej pory wykorzystano ", ["elapsed"], "%"]
+  "4817dcff4ca87b3a": ["Do tej pory wykorzystano ", ["elapsed"], "%"],
+  "3da908dc12501bda": "Osobiste rozszerzenia",
+  "381d1b25f4e4e3e1": "Skrót filtra projektów",
+  "3858effd0b423bc5": "Nieprawidłowy skrót",
+  "19764e87f1819b4b": "Ten skrót zostanie zachowany tylko do ponownego załadowania strony."
 }
