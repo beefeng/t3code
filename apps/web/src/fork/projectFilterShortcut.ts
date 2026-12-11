@@ -16,12 +16,21 @@ function findPopup(trigger: HTMLButtonElement): HTMLElement | null {
   return id ? document.getElementById(id) : null;
 }
 
-function placePopupCenteredAtPointer(popup: HTMLElement, point: { x: number; y: number }) {
+/**
+ * The popup's parent owns the visible glass box and clips its contents, so it is the element
+ * that has to move. Translating the popup itself keeps its content clipped at the old anchor.
+ */
+function popupSurface(popup: HTMLElement): HTMLElement {
+  const parent = popup.parentElement;
+  return parent instanceof HTMLElement ? parent : popup;
+}
+
+function placePopupCenteredAtPointer(surface: HTMLElement, point: { x: number; y: number }) {
   const margin = 8;
-  const rect = popup.getBoundingClientRect();
+  const rect = surface.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
-  popup.style.translate = "";
-  const base = popup.getBoundingClientRect();
+  surface.style.translate = "";
+  const base = surface.getBoundingClientRect();
   const left = Math.min(
     Math.max(point.x - base.width / 2, margin),
     Math.max(margin, window.innerWidth - margin - base.width),
@@ -30,7 +39,7 @@ function placePopupCenteredAtPointer(popup: HTMLElement, point: { x: number; y: 
     Math.max(point.y - base.height / 2, margin),
     Math.max(margin, window.innerHeight - margin - base.height),
   );
-  popup.style.translate = `${left - base.left}px ${top - base.top}px`;
+  surface.style.translate = `${left - base.left}px ${top - base.top}px`;
 }
 
 /** Follows the popup while open so filtering or a viewport resize keeps it centered. */
@@ -39,6 +48,7 @@ function centerPopupWhileOpen(
   point: { x: number; y: number },
 ): () => void {
   let popup: HTMLElement | null = null;
+  let surface: HTMLElement | null = null;
   let positioner: HTMLElement | null = null;
   let stopObservingResize: (() => void) | undefined;
   let attributeObserver: MutationObserver | undefined;
@@ -46,7 +56,7 @@ function centerPopupWhileOpen(
   let frame = 0;
   const sync = () => {
     frame = 0;
-    if (popup) placePopupCenteredAtPointer(popup, point);
+    if (surface) placePopupCenteredAtPointer(surface, point);
   };
   const schedule = () => {
     if (frame === 0) frame = requestAnimationFrame(sync);
@@ -56,9 +66,10 @@ function centerPopupWhileOpen(
     if (!candidate) return false;
     if (candidate !== popup) {
       popup = candidate;
+      surface = popupSurface(candidate);
       positioner = candidate.closest<HTMLElement>('[data-slot="combobox-positioner"]');
       stopObservingResize?.();
-      stopObservingResize = observeResize(candidate, sync);
+      stopObservingResize = observeResize(surface, sync);
       positionerObserver?.disconnect();
       if (positioner) {
         positionerObserver = new MutationObserver(schedule);
@@ -82,7 +93,7 @@ function centerPopupWhileOpen(
     stopObservingResize?.();
     positionerObserver?.disconnect();
     if (frame !== 0) cancelAnimationFrame(frame);
-    if (popup) popup.style.translate = "";
+    if (surface) surface.style.translate = "";
   };
 }
 

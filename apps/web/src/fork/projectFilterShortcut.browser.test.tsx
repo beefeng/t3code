@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import { act, render } from "../../test/render";
+import "~/index.css";
 import Sidebar from "../components/Sidebar";
 import { Sidebar as SidebarShell, SidebarProvider, SidebarTrigger } from "../components/ui/sidebar";
 import { useHandleNewThread } from "../hooks/useHandleNewThread";
@@ -73,10 +74,17 @@ describe("sidebar project filter", () => {
       await expect.element(page.getByPlaceholder("Search projects...")).toHaveFocus();
       const popup = document.querySelector('[data-slot="combobox-popup"]');
       expect(popup).not.toBeNull();
+      const surface = popup!.parentElement!;
       await vi.waitFor(() => {
+        const surfaceRect = surface.getBoundingClientRect();
+        expect(Math.abs(surfaceRect.left + surfaceRect.width / 2 - 600)).toBeLessThan(2);
+        expect(Math.abs(surfaceRect.top + surfaceRect.height / 2 - 450)).toBeLessThan(2);
+        // The surface clips its contents, so the popup must stay inside the visible box.
         const popupRect = popup!.getBoundingClientRect();
-        expect(Math.abs(popupRect.left + popupRect.width / 2 - 600)).toBeLessThan(2);
-        expect(Math.abs(popupRect.top + popupRect.height / 2 - 450)).toBeLessThan(2);
+        expect(popupRect.left).toBeGreaterThanOrEqual(surfaceRect.left - 1);
+        expect(popupRect.top).toBeGreaterThanOrEqual(surfaceRect.top - 1);
+        expect(popupRect.right).toBeLessThanOrEqual(surfaceRect.right + 1);
+        expect(popupRect.bottom).toBeLessThanOrEqual(surfaceRect.bottom + 1);
       });
 
       await userEvent.keyboard(`{${modifier}>}{Alt>}p{/Alt}{/${modifier}}`);
@@ -119,7 +127,7 @@ describe("sidebar project filter", () => {
       await vi.waitFor(() => {
         const rect = document
           .querySelector('[data-slot="combobox-popup"]')!
-          .getBoundingClientRect();
+          .parentElement!.getBoundingClientRect();
         expect(rect.left).toBeGreaterThanOrEqual(0);
         expect(rect.right).toBeLessThanOrEqual(390);
         expect(rect.bottom).toBeLessThanOrEqual(844);
