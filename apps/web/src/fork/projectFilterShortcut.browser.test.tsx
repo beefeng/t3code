@@ -67,15 +67,17 @@ describe("sidebar project filter", () => {
       );
 
       const modifier = isMacPlatform(navigator.platform) ? "Meta" : "Control";
-      window.dispatchEvent(new PointerEvent("pointermove", { clientX: 240, clientY: 160 }));
+      window.dispatchEvent(new PointerEvent("pointermove", { clientX: 600, clientY: 450 }));
       await userEvent.keyboard(`{${modifier}>}{Alt>}p{/Alt}{/${modifier}}`);
 
       await expect.element(page.getByPlaceholder("Search projects...")).toHaveFocus();
       const popup = document.querySelector('[data-slot="combobox-popup"]');
       expect(popup).not.toBeNull();
-      const popupRect = popup!.getBoundingClientRect();
-      expect(Math.abs(popupRect.left - 240)).toBeLessThan(2);
-      expect(Math.abs(popupRect.top - 164)).toBeLessThan(2);
+      await vi.waitFor(() => {
+        const popupRect = popup!.getBoundingClientRect();
+        expect(Math.abs(popupRect.left + popupRect.width / 2 - 600)).toBeLessThan(2);
+        expect(Math.abs(popupRect.top + popupRect.height / 2 - 450)).toBeLessThan(2);
+      });
 
       await userEvent.keyboard(`{${modifier}>}{Alt>}p{/Alt}{/${modifier}}`);
       await expect.element(page.getByPlaceholder("Search projects...")).not.toBeInTheDocument();
@@ -99,7 +101,7 @@ describe("sidebar project filter", () => {
       expect(document.querySelector('[data-slot="combobox-popup"]')).toBeNull();
       stack.defer(startForkEnhancements());
       stack.defer(startForkEnhancements());
-      window.dispatchEvent(new PointerEvent("pointermove", { clientX: 240, clientY: 160 }));
+      window.dispatchEvent(new PointerEvent("pointermove", { clientX: 600, clientY: 450 }));
       await userEvent.keyboard(`{${modifier}>}{Alt>}p{/Alt}{/${modifier}}`);
       await expect.element(page.getByPlaceholder("Search projects...")).toHaveFocus();
       await userEvent.keyboard("{Escape}");

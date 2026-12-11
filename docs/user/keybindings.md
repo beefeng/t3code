@@ -35,8 +35,8 @@ Remap under **Copy Link or Thread** and **Copy Number** in **Settings → Keybin
 
 ## Filter threads by project
 
-On web and desktop, press `mod+alt+p` to open the sidebar's project filter at
-the pointer and focus its search. It expands a collapsed sidebar first. Change
+On web and desktop, press `mod+alt+p` to open the sidebar's project filter centered
+on the last pointer position and focus its search. It expands a collapsed sidebar first. Change
 the shortcut in **Personal enhancements**, opened with the bottom-right gear button.
 This fork preference is stored in the current browser or desktop client, independently
 of the environment’s keybindings. Re-enter any previous custom binding here.

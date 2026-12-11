@@ -20,8 +20,9 @@ an in-memory preference until reload.
 
 The enhancer locates the existing sidebar combobox and clicks its native controls.
 A collapsed sidebar is opened first; a scoped observer waits for its DOM state before
-opening the mobile combobox. Shortcut opens temporarily override the trigger's measured
-rectangle and restore it on close or disposal. Missing or ambiguous targets are skipped.
+opening the mobile combobox. Shortcut opens center the popup on the last pointer position,
+temporarily override the trigger's measured rectangle, and restore it on close or disposal.
+Missing or ambiguous targets are skipped.
 
 Action menus retain the upstream layout and native run/import/edit flows. Injected CSS
 limits the height of portaled script menus by their existing edit-button structure.

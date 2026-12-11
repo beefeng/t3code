@@ -1,5 +1,6 @@
 import type { KeybindingShortcut } from "@t3tools/contracts";
 import { matchesKeybindingShortcut } from "@t3tools/shared/keybindings";
+import { observeResize } from "../lib/observeResize";
 
 let stopActive: (() => void) | undefined;
 
@@ -8,6 +9,81 @@ function findFilterTrigger() {
     '[data-sidebar="sidebar"] button[data-slot="combobox-trigger"]',
   );
   return triggers.length === 1 ? triggers[0] : undefined;
+}
+
+function findPopup(trigger: HTMLButtonElement): HTMLElement | null {
+  const id = trigger.getAttribute("aria-controls");
+  return id ? document.getElementById(id) : null;
+}
+
+function placePopupCenteredAtPointer(popup: HTMLElement, point: { x: number; y: number }) {
+  const margin = 8;
+  const rect = popup.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  popup.style.translate = "";
+  const base = popup.getBoundingClientRect();
+  const left = Math.min(
+    Math.max(point.x - base.width / 2, margin),
+    Math.max(margin, window.innerWidth - margin - base.width),
+  );
+  const top = Math.min(
+    Math.max(point.y - base.height / 2, margin),
+    Math.max(margin, window.innerHeight - margin - base.height),
+  );
+  popup.style.translate = `${left - base.left}px ${top - base.top}px`;
+}
+
+/** Follows the popup while open so filtering or a viewport resize keeps it centered. */
+function centerPopupWhileOpen(
+  trigger: HTMLButtonElement,
+  point: { x: number; y: number },
+): () => void {
+  let popup: HTMLElement | null = null;
+  let positioner: HTMLElement | null = null;
+  let stopObservingResize: (() => void) | undefined;
+  let attributeObserver: MutationObserver | undefined;
+  let positionerObserver: MutationObserver | undefined;
+  let frame = 0;
+  const sync = () => {
+    frame = 0;
+    if (popup) placePopupCenteredAtPointer(popup, point);
+  };
+  const schedule = () => {
+    if (frame === 0) frame = requestAnimationFrame(sync);
+  };
+  const attach = () => {
+    const candidate = findPopup(trigger);
+    if (!candidate) return false;
+    if (candidate !== popup) {
+      popup = candidate;
+      positioner = candidate.closest<HTMLElement>('[data-slot="combobox-positioner"]');
+      stopObservingResize?.();
+      stopObservingResize = observeResize(candidate, sync);
+      positionerObserver?.disconnect();
+      if (positioner) {
+        positionerObserver = new MutationObserver(schedule);
+        positionerObserver.observe(positioner, { attributes: true, attributeFilter: ["style"] });
+      }
+    }
+    schedule();
+    return true;
+  };
+  if (!attach()) {
+    attributeObserver = new MutationObserver(() => {
+      if (attach()) attributeObserver?.disconnect();
+    });
+    attributeObserver.observe(trigger, { attributes: true, attributeFilter: ["aria-controls"] });
+  }
+  let stopped = false;
+  return () => {
+    if (stopped) return;
+    stopped = true;
+    attributeObserver?.disconnect();
+    stopObservingResize?.();
+    positionerObserver?.disconnect();
+    if (frame !== 0) cancelAnimationFrame(frame);
+    if (popup) popup.style.translate = "";
+  };
 }
 
 function anchorAtPointer(trigger: HTMLButtonElement, point: { x: number; y: number }) {
@@ -21,10 +97,14 @@ function anchorAtPointer(trigger: HTMLButtonElement, point: { x: number; y: numb
     );
   // Base UI measures its existing trigger; only shortcut opens borrow a pointer anchor.
   Object.defineProperty(trigger, "getBoundingClientRect", { configurable: true, value: measure });
+  let stopCentering: (() => void) | undefined;
   const observer = new MutationObserver(() => {
     if (trigger.getAttribute("aria-expanded") !== "true") restore();
+    else if (!stopCentering) stopCentering = centerPopupWhileOpen(trigger, point);
   });
   const restore = () => {
+    stopCentering?.();
+    stopCentering = undefined;
     observer.disconnect();
     trigger.removeEventListener("pointerdown", restore);
     if (trigger.getBoundingClientRect === measure) {
