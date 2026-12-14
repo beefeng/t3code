@@ -356,6 +356,7 @@
   "apps/web/src/cloud/linkEnvironment.test.ts",
   "apps/web/src/cloud/managedAuth.test.ts",
   "apps/web/src/cloud/useCloudLinkController.browser.test.tsx",
+  "apps/web/src/fork/projectFilterShortcut.browser.test.tsx",
   "apps/web/src/components/AddProjectToMachineDialog.browser.test.tsx",
   "apps/web/src/components/AppRouteModal.browser.test.tsx",
   "apps/web/src/components/AppSidebarLayout.browser.test.tsx",
