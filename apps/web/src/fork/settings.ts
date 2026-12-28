@@ -3,9 +3,7 @@ import {
   parseKeybindingShortcut,
   shortcutKeyFromEvent,
 } from "@t3tools/shared/keybindings";
-import { msg, onCurrentMessagesChange } from "gt-react";
-
-import { m } from "../i18n/messages";
+import { getMessages, mSource, msg, onLocaleChange } from "gt-react";
 
 const DEFAULT_PROJECT_FILTER_SHORTCUT = "mod+alt+p";
 const STORAGE_KEY = "t3-fork-project-filter-binding";
@@ -13,6 +11,7 @@ const STORAGE_KEY = "t3-fork-project-filter-binding";
 /** Client-local preferences; no upstream settings schema or server file is modified. */
 export function startEnhancementSettings() {
   let binding = DEFAULT_PROJECT_FILTER_SHORTCUT;
+  let resolve = mSource;
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored && parseKeybindingShortcut(stored)) binding = stored;
@@ -23,7 +22,7 @@ export function startEnhancementSettings() {
   launcher.type = "button";
   launcher.className = "t3-fork-launcher";
   launcher.textContent = "⚙";
-  launcher.title = m(msg("Personal enhancements"));
+  launcher.title = resolve(msg("Personal enhancements"));
   launcher.setAttribute("aria-label", launcher.title);
   launcher.dataset.forkLauncher = "";
   const dialog = document.createElement("dialog");
@@ -35,7 +34,7 @@ export function startEnhancementSettings() {
   dialog.setAttribute("aria-labelledby", title.id);
   const form = document.createElement("form");
   const label = document.createElement("label");
-  label.textContent = m(msg("Project filter shortcut"));
+  label.textContent = resolve(msg("Project filter shortcut"));
   const input = document.createElement("input");
   input.id = "t3-fork-project-filter-key";
   input.dataset.keybindingCapture = "";
@@ -63,18 +62,18 @@ export function startEnhancementSettings() {
   const actions = document.createElement("div");
   const close = document.createElement("button");
   close.type = "button";
-  close.textContent = m(msg("Cancel"));
+  close.textContent = resolve(msg("Cancel"));
   close.addEventListener("click", () => dialog.close());
   const save = document.createElement("button");
   save.type = "submit";
-  save.textContent = m(msg({ context: "verb" })`Save`);
+  save.textContent = resolve(msg({ context: "verb" })`Save`);
   actions.append(close, save);
   form.append(label, input, status, actions);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const next = input.value.trim();
     if (!parseKeybindingShortcut(next)) {
-      status.textContent = m(msg("Invalid shortcut"));
+      status.textContent = resolve(msg("Invalid shortcut"));
       input.focus();
       return;
     }
@@ -82,20 +81,22 @@ export function startEnhancementSettings() {
     try {
       localStorage.setItem(STORAGE_KEY, binding);
     } catch {
-      status.textContent = m(msg("This shortcut will only be kept until the page reloads."));
+      status.textContent = resolve(msg("This shortcut will only be kept until the page reloads."));
       return;
     }
     dialog.close();
   });
-  const updateCopy = () => {
-    launcher.title = m(msg("Personal enhancements"));
+  const updateCopy = async () => {
+    resolve = await getMessages();
+    launcher.title = resolve(msg("Personal enhancements"));
     launcher.setAttribute("aria-label", launcher.title);
     title.textContent = launcher.title;
-    label.textContent = m(msg("Project filter shortcut"));
-    close.textContent = m(msg("Cancel"));
-    save.textContent = m(msg({ context: "verb" })`Save`);
+    label.textContent = resolve(msg("Project filter shortcut"));
+    close.textContent = resolve(msg("Cancel"));
+    save.textContent = resolve(msg({ context: "verb" })`Save`);
   };
-  const stopMessages = onCurrentMessagesChange(updateCopy);
+  const stopMessages = onLocaleChange(() => void updateCopy());
+  void updateCopy();
   dialog.append(title, form);
   launcher.addEventListener("click", () => {
     input.value = binding;
