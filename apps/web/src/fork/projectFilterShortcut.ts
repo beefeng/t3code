@@ -1,4 +1,4 @@
-import type { KeybindingShortcut } from "@t3tools/contracts";
+import type { KeybindingShortcut } from "@t3tools/contracts/keybindings";
 import { matchesKeybindingShortcut } from "@t3tools/shared/keybindings";
 import { observeResize } from "../lib/observeResize";
 
